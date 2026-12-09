@@ -1,142 +1,57 @@
-# Luis Juarez — Personal Portfolio
+# Luis Juarez Corral · Portfolio
 
-A responsive personal portfolio for **Luis Juarez Corral**, a Computer Science student at The University of Texas at El Paso. Built with **HTML and CSS only** and ready for GitHub Pages.
+A portfolio for a computer science student at The University of Texas at El Paso working across software engineering, creative technology, and AI. It opens with selected work, then gives visitors a hands-on playground, Luis’s background, and ways to get in touch.
 
-The design uses a warm cream background, forest green typography, lime accents, custom SVG/CSS project illustrations, and a responsive layout. There is no JavaScript, build step, package installation, or API key.
-
-## What's included
-
-- Introduction and internship availability
-- Three projects: Wayve, a character-level language model, and AI Dyno Finance
-- Expandable project details using native HTML `<details>` elements
-- UTEP technology support experience
-- Education, skills, and student leadership
-- Email, LinkedIn, GitHub, and résumé links
-- Keyboard focus styles, a skip link, and reduced-motion support
-- Locally hosted fonts, so the design does not depend on a font CDN
-
-## Files in the downloadable package
-
-| File | Purpose |
-| --- | --- |
-| `index.html` | All portfolio content, navigation, and SVG illustrations |
-| `index.css` | Colors, typography, spacing, layout, and responsive rules |
-| `assets/Luis-Juarez-Resume.pdf` | Downloadable résumé |
-| `assets/favicon.svg` | Browser tab icon |
-| `assets/portfolio-sans.woff` | Noto Sans regular font |
-| `assets/portfolio-sans-bold.woff` | Noto Sans bold font, used for emphasized text |
-| `assets/FONT-LICENSE.txt` | Font attribution and license |
-| `.nojekyll` | Keeps GitHub Pages from applying Jekyll processing |
-
-The hosted development checkout keeps the website inside `dist/`. The downloadable package puts `index.html`, `index.css`, and `assets/` at its root so it can directly replace your current GitHub Pages files.
+The case studies cover Capybara Games, AI Dyno Finance, Wayve, and a character-level language model. They include original illustrations, a configurable tournament timeline, a short finance lesson demo, and diagrams that document the technical work.
 
 ## Preview locally
 
-Unzip the package and open `index.html` in your browser. All site assets use relative paths, so the page also works inside a GitHub Pages project folder such as `/MyPortfolio2/`.
-
-For a local server, open a terminal in the extracted folder and run:
+Use Node.js 22 or newer. The project uses native HTML, CSS, JavaScript modules, SVG, and Canvas. Node generates the static pages and runs the optional preview server.
 
 ```bash
-python3 -m http.server 8000
+node scripts/serve.mjs
 ```
 
-On Windows, if `python3` is unavailable:
+Open [the local portfolio](http://127.0.0.1:4173/MyPortfolio2/). You can pass a different port as the last argument, for example `node scripts/serve.mjs 4174`.
 
-```powershell
-py -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-## Update your existing GitHub Pages portfolio
-
-Your repository is `EmmanuelJuarez2811/MyPortfolio2`.
-
-1. Unzip the package.
-2. Open your `MyPortfolio2` repository on GitHub.
-3. Choose **Add file → Upload files**.
-4. Upload `index.html`, `index.css`, `README.md`, `.nojekyll`, and the entire `assets` folder to the repository root. Replace the existing `index.html` and `index.css`.
-5. Commit the changes.
-6. In **Settings → Pages**, confirm the publishing source is **Deploy from a branch** and select the branch containing those files, with **/(root)** as its folder. If Pages already uses a workflow, retain that workflow and ensure it publishes these root files.
-7. Wait for the GitHub Pages deployment to finish, then open your existing portfolio URL:
-
-   https://emmanueljuarez2811.github.io/MyPortfolio2/
-
-If hidden files are omitted by your file picker, add `.nojekyll` through GitHub's **Add file → Create new file** option. The page contains no Jekyll-specific files, so the portfolio also works without it.
-
-### Using Git instead
-
-If you already have a local checkout, copy the extracted files into it, then run:
+## Build
 
 ```bash
-git add index.html index.css README.md assets .nojekyll
-git commit -m "Redesign portfolio with resume projects and experience"
-git push
+node scripts/build.mjs
 ```
 
-The source package does not update your GitHub repository automatically. The separately hosted preview is independent of GitHub Pages.
+This rebuilds `dist/` with the homepage, four standalone case-study pages, and their public assets. After changing source files or adding media, rebuild and refresh. The preview server can stay running between builds.
 
-## Customize it
-
-### Change the content
-
-Edit `index.html`. Main section anchors are:
-
-| Anchor | Section |
+| Location | Purpose |
 | --- | --- |
-| `#home` | Introduction |
-| `#projects` | Selected work |
-| `#experience` | Work experience |
-| `#about` | Background, skills, and leadership |
-| `#contact` | Contact links |
+| `content/site.mjs` | Contact details, education, profile media, résumé path, experience, leadership, and skills |
+| `content/projects.mjs` | Project copy, metrics, case-study sections, media, and external URLs |
+| `content/home.mjs` and `content/cases.mjs` | Homepage and case-study layouts |
+| `content/layout.mjs` and `content/media.mjs` | Shared page chrome, metadata, and media rendering |
+| `content/experiments.mjs` and `content/visuals.mjs` | Demo markup, icons, and the procedural hero wireframe |
+| `index.css` and `styles/` | Design tokens, responsive layouts, case studies, and experiments |
+| `scripts/site.js` and `scripts/experiments.js` | Navigation, motion, gallery, media fallback behavior, and demos |
+| `assets/` | Public material, locally hosted Inter and Space Grotesk, and their SIL licenses |
 
-Your existing `#experience` link remains supported. The old template's empty Certificates section has been replaced with verified education and leadership content.
+## Update content and media
 
-To add a project, duplicate an `<article class="project project-small">` inside `.project-grid`, then edit its title, description, tags, and `<details>` content. Project-specific repository links were not guessed; add them when you have the correct URLs.
+- Update professional links, the profile image, résumé, and timeline data in `content/site.mjs`. The longer About narrative and internship availability text live in `content/home.mjs`.
+- Edit a project’s `pitch` for its home card, `intro` for the case-study opening, and `sections` for its narrative. `metrics` controls the key figures. Keep any setup details or qualifiers with the relevant figure.
+- Add images and videos using the filenames and media IDs in [MEDIA_GUIDE.md](MEDIA_GUIDE.md). The builder copies configured assets into `dist/` after it finds them on disk. Empty slots display project-themed illustrations.
+- Add a verified public HTTPS destination to a project’s `links` array. Each entry uses `{ label: 'Play on Roblox', url: '…' }`. Rebuild to make it visible.
+- Replace `assets/documents/Luis-Juarez-Resume.pdf` with the intended public PDF. If you rename it, update `profile.resume`. The download renders when that file is available. The build also serves the document at the previous résumé URL for existing bookmarks.
 
-### Change colors
+## GitHub Pages
 
-Edit the variables at the top of `index.css`:
+The existing Pages workflow builds and publishes `dist/`. In the repository’s **Settings → Pages**, the publishing source is **GitHub Actions**. When you’re ready to publish, merge the approved changes into `main`. The workflow deploys on pushes to `main` and can also be run manually from the **Actions** tab.
 
-```css
-:root {
-  --paper: #f5f4ec;
-  --ink: #173d30;
-  --muted: #646b60;
-  --line: #dcded2;
-  --lime: #d4ed8b;
-  --white: #fffef8;
-}
-```
+Asset and navigation references resolve relative to each page. The canonical URLs and sitemap come from `profile.website`. Each case study has its own HTML file under `projects/<slug>/index.html` in the build, so a direct link or refresh works under `/MyPortfolio2/`.
 
-### Update the résumé or contact details
+## Accessibility and known limits
 
-Replace `assets/Luis-Juarez-Resume.pdf` with your updated PDF using the same filename. If you rename it, update every résumé link in `index.html`.
+- Content, the case studies, and the navigation are available in the generated HTML. JavaScript enhances interactions such as theme switching, the playground, and media viewing.
+- The site supports keyboard navigation, visible focus, a skip link, native dialogs, image descriptions, and `prefers-reduced-motion`. The theme choice is saved in the browser when storage is available.
+- Local videos can include WebVTT captions. Add transcripts or descriptions for important sound and visual information.
+- The contact action opens the visitor’s email client. Project photos, footage, and the full-size portrait await the original assets. The Capybara play button awaits the verified public Roblox URL.
 
-Search `index.html` for these values when changing your contact details:
-
-- `lejuarezcorral@miners.utep.edu`
-- `https://linkedin.com/in/eljuarez`
-- `https://github.com/EmmanuelJuarez2811`
-
-The email buttons open the visitor's email application. They are not a contact form and do not send messages automatically.
-
-## Content and illustrations
-
-The main factual source is `Luis_Juarez_Resume_1E26.pdf`. The additional résumé, `Resume_Luis_Juarez_3Q26.pdf`, was reviewed for context; speculative outcomes and unsupported performance claims from that version were not added to the site.
-
-Project visuals are original SVG/CSS illustrations, not screenshots of the actual applications. The project details distinguish the Wayve prototype, model training results, and small Dyno learning evaluation from broader claims. The illustrative model code is a visual explanation, not runnable Python.
-
-## Fonts and ownership
-
-Noto Sans is included under the SIL Open Font License; see `assets/FONT-LICENSE.txt`. Georgia and system serif fonts are used for italic headlines. The portfolio does not redistribute Georgia.
-
-Personal information, project descriptions, and the résumé belong to Luis Juarez Corral. No open-source license is assigned to those materials by this package.
-
-## Quick check after editing
-
-- Open the site on a phone and on a desktop.
-- Check the navigation and each expandable project section.
-- Download the résumé and confirm it is the intended version.
-- Check your email, GitHub, and LinkedIn links.
-- Use Tab and Enter to move through the page with the keyboard.
+See [PROJECT_STATE.md](PROJECT_STATE.md) for the implementation status and verification results.
